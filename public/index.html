@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Workflow Health Check · EL Intelligent Workflow Solutions</title>
-<meta name="description" content="Free 5-minute AI check: see how many hours your team loses to repetitive work, and which process to fix first.">
+<meta name="description" content="Free AI check: get your Workflow Health Score, see how many hours and how much money your team could save, and which process to fix first.">
 <link rel="icon" href="el-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,37 +27,45 @@
     <p class="eyebrow" data-i18n="eyebrow"></p>
     <h1 data-i18n="title"></h1>
     <p class="lead" data-i18n="lead"></p>
-    <ol class="how">
-      <li data-i18n="how1"></li>
-      <li data-i18n="how2"></li>
-      <li data-i18n="how3"></li>
-    </ol>
+    <button type="button" class="link" id="example" data-i18n="example"></button>
   </section>
 
-  <form id="form" class="card" novalidate>
-    <div class="row">
-      <label><span data-i18n="business"></span>
-        <input name="business" maxlength="200" data-i18n-ph="businessPh">
+  <form id="form" novalidate>
+    <section class="card">
+      <p class="step" data-i18n="step1"></p>
+      <fieldset>
+        <legend data-i18n="industry"></legend>
+        <div class="chips" id="industryChips"></div>
+        <input id="industryOther" class="other-input" maxlength="100" hidden data-i18n-ph="industryOtherPh">
+      </fieldset>
+      <div class="row">
+        <label><span data-i18n="team"></span>
+          <input id="teamSize" type="number" min="1" max="1000" step="1" value="10" inputmode="numeric">
+        </label>
+        <label><span data-i18n="rate"></span>
+          <input id="rate" type="number" min="5" max="1000" step="1" value="20" inputmode="numeric">
+          <small class="hint" data-i18n="rateHint"></small>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="step" data-i18n="step2"></p>
+      <p class="muted" data-i18n="step2Hint"></p>
+      <div id="tasks" class="tasks"></div>
+      <button type="button" class="btn btn-soft" id="addTask"><span aria-hidden="true">＋</span> <span data-i18n="addTask"></span></button>
+    </section>
+
+    <section class="card">
+      <p class="step" data-i18n="step3"></p>
+      <label><span data-i18n="remark"></span>
+        <textarea id="remark" rows="3" maxlength="1000" data-i18n-ph="remarkPh"></textarea>
       </label>
-      <label><span data-i18n="team"></span>
-        <select name="teamSize">
-          <option value="1-5">1–5</option>
-          <option value="6-15" selected>6–15</option>
-          <option value="16-50">16–50</option>
-          <option value="50+">50+</option>
-        </select>
-      </label>
-    </div>
-    <label><span data-i18n="tasks"></span>
-      <textarea name="tasks" rows="8" maxlength="4000" required data-i18n-ph="tasksPh"></textarea>
-      <small class="hint"><span data-i18n="tasksHint"></span> <button type="button" class="link" id="example" data-i18n="example"></button></small>
-    </label>
-    <label class="narrow"><span data-i18n="rate"></span>
-      <input name="rate" type="number" min="5" max="500" step="1" value="20">
-    </label>
-    <p class="privacy" data-i18n="privacy"></p>
-    <p class="error" id="error" hidden></p>
-    <button class="btn btn-dark" type="submit" id="submit"><span data-i18n="submit"></span> <span aria-hidden="true">→</span></button>
+      <p class="privacy" data-i18n="privacy"></p>
+      <div class="total" id="liveTotal"></div>
+      <p class="error" id="error" hidden></p>
+      <button class="btn btn-dark btn-wide" type="submit"><span data-i18n="submit"></span> <span aria-hidden="true">→</span></button>
+    </section>
   </form>
 
   <section id="loading" class="card center" hidden>
@@ -65,58 +73,10 @@
     <p data-i18n="loading"></p>
   </section>
 
-  <section id="result" hidden>
-    <div class="card demo-note" id="demoNote" hidden data-i18n="demoNote"></div>
-    <div class="card">
-      <p class="eyebrow" data-i18n="resultEyebrow"></p>
-      <p class="summary" id="summary"></p>
-      <div class="stats">
-        <div class="stat"><b id="hoursLost"></b><span data-i18n="hoursLost"></span></div>
-        <div class="stat good"><b id="hoursSaved"></b><span data-i18n="hoursSaved"></span></div>
-        <div class="stat"><b id="moneySaved"></b><span data-i18n="moneySaved"></span></div>
-      </div>
-    </div>
-
-    <div class="card first">
-      <p class="eyebrow" data-i18n="firstEyebrow"></p>
-      <h2 id="firstName"></h2>
-      <p id="firstWhy"></p>
-      <p class="expected" id="firstResult"></p>
-    </div>
-
-    <div class="card">
-      <h3 data-i18n="processes"></h3>
-      <div id="processes" class="processes"></div>
-    </div>
-
-    <div class="card">
-      <h3 data-i18n="freeFixes"></h3>
-      <ul id="freeFixes" class="ticks"></ul>
-    </div>
-
-    <div class="card cta">
-      <h3 data-i18n="ctaTitle"></h3>
-      <p data-i18n="ctaText"></p>
-      <div class="actions">
-        <a class="btn btn-terra" id="whatsapp" target="_blank" rel="noopener"><span data-i18n="ctaBtn"></span> →</a>
-        <button type="button" class="btn btn-soft" id="again" data-i18n="again"></button>
-      </div>
-    </div>
-
-    <details class="card small">
-      <summary data-i18n="behind"></summary>
-      <h4 data-i18n="assumptions"></h4>
-      <ul id="assumptions"></ul>
-      <h4 data-i18n="questions"></h4>
-      <ul id="questions"></ul>
-      <p class="muted" data-i18n="estimateNote"></p>
-    </details>
-  </section>
+  <section id="result" hidden></section>
 </main>
 
-<footer class="foot">
-  <p data-i18n="footer"></p>
-</footer>
-<script src="app.js"></script>
+<footer class="foot"><p data-i18n="footer"></p></footer>
+<script type="module" src="app.js"></script>
 </body>
 </html>
