@@ -331,26 +331,41 @@ $("form").addEventListener("submit", async (e) => {
   const teamSize = Number($("teamSize").value);
   if (!(teamSize >= 1)) return showError("team_size");
 
+  lastRequest = {
+    industry: state.industry || "other", industryOther: state.industryOther,
+    teamSize, rate: Number($("rate").value) || 20, remark: $("remark").value, tasks,
+  };
+  reportCache = {};
+  await analyze();
+});
+
+// The report's own text (task names, summary, fixes) comes back in one language,
+// so each language gets its own request; results are cached per language.
+let lastRequest = null;
+let reportCache = {};
+async function analyze() {
+  const want = lang;
+  if (reportCache[want]) { lastReport = reportCache[want]; renderReport(); toggle("result"); return; }
   toggle("loading");
   try {
     const res = await fetch("/api/analyze", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        language: lang, industry: state.industry || "other", industryOther: state.industryOther,
-        teamSize, rate: Number($("rate").value) || 20, remark: $("remark").value, tasks,
-      }),
+      body: JSON.stringify({ ...lastRequest, language: want }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw Object.assign(new Error("api"), { code: data.error });
+    reportCache[want] = data;
+    if (lang !== want) return; // user switched again while waiting
     lastReport = data;
     renderReport();
     toggle("result");
   } catch (err) {
+    if (lang !== want) return;
     toggle("form");
     showError(err.code);
   }
-});
+}
 
 function toggle(view) {
   $("intro").hidden = view !== "form";
@@ -438,7 +453,11 @@ function applyLang() {
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   renderIndustry();
   renderTasks();
-  if (lastReport && !$("result").hidden) renderReport();
+  const ex = { en: "Orders peak at month end.", zh: "月底订单特别多。" };
+  if ($("remark").value === ex[lang === "zh" ? "en" : "zh"]) $("remark").value = ex[lang];
+  const showing = !$("result").hidden || !$("loading").hidden;
+  if (lastRequest && showing && lastReport?.language !== lang) analyze();
+  else if (lastReport && showing) renderReport();
 }
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; applyLang(); }));
 
