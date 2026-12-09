@@ -54,3 +54,20 @@ assert.equal(healthScore([], 10).score, 100);
 
 assert.match(buildUserMessage(v), /= 44 hours\/month/);
 console.log("smoke test passed");
+
+// free fixes: the yes/no answers move the score, not only the hours
+{
+  const { afterFixes } = await import("../public/score.js");
+  const tasks = [{ id: "t1", hours: 40, method: "chat", people: 1, issues: true }];
+  const plan = (o) => [{ task_id: "t1", fix_type: "free_fix", hours_saved_per_month: 8, ...o }];
+  const none = healthScore(afterFixes(tasks, plan({ errors_reduced: false, less_manual: false, shared: false })), 10);
+  const all = healthScore(afterFixes(tasks, plan({ errors_reduced: true, less_manual: true, shared: true })), 10);
+  assert.equal(none.lost.issues, 20, "no real check: mistakes still count");
+  assert.equal(all.lost.issues, 0, "a real check removes the mistakes loss");
+  assert.equal(all.lost.single, 0, "written steps: not one person any more");
+  assert.equal(all.lost.manual, 10, "a form halves the manual weight (0.8 -> 0.4)");
+  const issuesNo = healthScore(afterFixes([{ ...tasks[0], issues: false }], plan({ errors_reduced: true, less_manual: false, shared: false })), 10);
+  assert.equal(issuesNo.lost.issues, 0);
+  console.log("free fix after: none", none.score, "all", all.score);
+}
+console.log("free-fix test passed");
