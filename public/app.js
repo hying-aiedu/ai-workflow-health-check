@@ -192,7 +192,9 @@ const T = {
 const params = new URLSearchParams(location.search);
 let lang = params.get("lang");
 if (lang !== "en" && lang !== "zh") lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+const EMBED = params.get("embed") === "1" && window.parent !== window;
 if (params.get("embed") === "1") document.body.classList.add("embed");
+if (EMBED) document.body.classList.add("in-frame");
 
 const newTask = () => ({ category: null, categoryOther: "", task: null, taskOther: "", freq: "daily", minutes: 30, minutesOther: false, people: 1, method: "spreadsheet", issues: false });
 const state = { industry: null, industryOther: "", tasks: [newTask()] };
@@ -372,7 +374,8 @@ function toggle(view) {
   $("form").hidden = view !== "form";
   $("loading").hidden = view !== "loading";
   $("result").hidden = view !== "result";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (EMBED) window.parent.postMessage({ type: "hc-top" }, "*");
+  else window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ---------- report ----------
@@ -462,6 +465,18 @@ function applyLang() {
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; applyLang(); }));
 
 applyLang();
+
+// ---------- embedded in the EL website ----------
+// The page tells us its language; we tell the page how tall we are.
+if (EMBED) {
+  window.addEventListener("message", (e) => {
+    const d = e.data || {};
+    if (d.type === "hc-lang" && (d.lang === "en" || d.lang === "zh") && d.lang !== lang) { lang = d.lang; applyLang(); }
+  });
+  const report = () => window.parent.postMessage({ type: "hc-height", height: Math.ceil(document.body.getBoundingClientRect().height) }, "*");
+  new ResizeObserver(report).observe(document.body);
+  report();
+}
 
 // exposed for quick checks in the console
 window.__hc = { state, healthScore };

@@ -158,3 +158,9 @@ legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
 
 /* Chinese headings: DM Serif Display has no Chinese, so they use Noto Sans SC; make them bold */
 html[lang^="zh"] h1, html[lang^="zh"] h2 { font-weight: 700; }
+
+/* Inside the EL website: the website has the title and the language button */
+body.in-frame .top { display: none; }
+body.in-frame #intro .eyebrow, body.in-frame #intro h1, body.in-frame #intro .lead { display: none; }
+body.in-frame #intro { background: none; border: 0; padding: 0 4px; }
+body.in-frame main { padding: 0 0 8px; max-width: none; }
