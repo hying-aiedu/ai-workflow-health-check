@@ -106,6 +106,7 @@ const T = {
       "Money saved = hours saved × your staff cost per hour.",
     ],
     questionsTitle: "What we would confirm in the diagnosis",
+    disclaimer: "This result is an estimate for reference only, based on your answers and an AI review. It is not a quote or a guarantee of results. Actual time and cost savings are confirmed after a process diagnosis.",
     waMsg: (r) => `Hi EL, I did the AI Workflow Health Check. Score ${r.before.score}/100 → ${r.after.score}/100 after fixes; about ${Math.round(r.hours_saved_per_month)} hours (RM${r.money_saved_per_month.toLocaleString("en-MY")}) saved a month. First task to fix: ${r.firstLabel}. I'd like to book a diagnosis.`,
     footer: "EL Intelligent Workflow Solutions · operated by First Move Advisory (202603228168)",
   },
@@ -209,6 +210,7 @@ const T = {
       "可省的钱 = 省下的小时 × 员工每小时成本。",
     ],
     questionsTitle: "诊断时会确认的问题",
+    disclaimer: "本检查结果仅供参考，根据你提供的答案由 AI 估算，并非报价或成效保证。实际节省的时间和成本，需在流程诊断后确认。",
     waMsg: (r) => `你好 EL，我做了 AI 流程健康检查。分数 ${r.before.score}/100，改善后 ${r.after.score}/100；每月大约可省 ${Math.round(r.hours_saved_per_month)} 小时（RM${r.money_saved_per_month.toLocaleString("en-MY")}）。建议先改：${r.firstLabel}。我想预约诊断。`,
     footer: "EL Intelligent Workflow Solutions · 由 First Move Advisory 运营（202603228168）",
   },
@@ -507,7 +509,8 @@ function renderReport() {
       h("summary", {}, L.howTitle),
       h("ul", {}, L.how.map((x) => h("li", {}, x))),
       r.questions?.length && h("h4", {}, L.questionsTitle),
-      r.questions?.length && h("ul", {}, r.questions.map((x) => h("li", {}, x)))));
+      r.questions?.length && h("ul", {}, r.questions.map((x) => h("li", {}, x)))),
+    h("p", { class: "disclaimer" }, L.disclaimer));
 }
 
 // ---------- language ----------
