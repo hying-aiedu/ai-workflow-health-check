@@ -6,7 +6,7 @@ const WHATSAPP = "60182181295";
 
 const T = {
   en: {
-    eyebrow: "Free · 3 minutes · AI-powered",
+    eyebrow: "Free · 1 minute · AI-powered",
     title: "AI Workflow Health Check",
     lead: "Click through the work your team repeats. You get a Workflow Health Score out of 100, the hours and money you could save, and which task to fix first.",
     example: "Not sure? Load an example →",
@@ -17,7 +17,7 @@ const T = {
     rate: "Staff cost per hour (RM)",
     rateHint: "Salary RM3,500/month ≈ RM20/hour",
     step2: "2 · Tasks your team repeats",
-    step2Hint: "Add the tasks that take the most time. One card per task.",
+    step2Hint: "Start with the one task that takes the most time. Add more for a fuller score.",
     taskN: (n) => `Task ${n}`,
     remove: "Remove",
     qCategory: "Type of work",
@@ -97,7 +97,7 @@ const T = {
     footer: "EL Intelligent Workflow Solutions · operated by First Move Advisory (202603228168)",
   },
   zh: {
-    eyebrow: "免费 · 3 分钟 · AI 分析",
+    eyebrow: "免费 · 1 分钟 · AI 分析",
     title: "AI 流程健康检查",
     lead: "点选你的团队每天重复做的工作，就能拿到 100 分制的流程健康分数、可以省下的时间和钱，以及最值得先改的工作。",
     example: "不知道怎么填？看一个例子 →",
@@ -108,7 +108,7 @@ const T = {
     rate: "员工每小时成本（RM）",
     rateHint: "月薪 RM3,500 ≈ 每小时 RM20",
     step2: "2 · 团队重复做的工作",
-    step2Hint: "加入最花时间的几项工作，一张卡一项。",
+    step2Hint: "先选最花时间的一项工作就可以。多加几项，分数更完整。",
     taskN: (n) => `工作 ${n}`,
     remove: "删除",
     qCategory: "工作类型",
