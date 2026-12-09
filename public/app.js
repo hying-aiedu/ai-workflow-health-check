@@ -1,5 +1,5 @@
 // AI Workflow Health Check — front end
-import { INDUSTRIES, CATEGORIES, FREQUENCIES, MINUTES, PEOPLE, METHODS, MAX_TASKS, findCategory } from "./catalog.js";
+import { INDUSTRIES, CATEGORIES, FREQUENCIES, MINUTES, PEOPLE, METHODS, MAX_TASKS, findCategory, findIndustry } from "./catalog.js";
 import { taskHours, healthScore } from "./score.js";
 
 const WHATSAPP = "60182181295";
@@ -39,13 +39,25 @@ const T = {
     step3: "3 · Anything else?",
     remark: "Remark (optional)",
     remarkPh: "e.g. Orders peak at month end; our admin is leaving next month…",
-    privacy: "Please don't include customer names, phone numbers or other personal data. Your answers are sent to our AI provider to create the report and are not stored by us.",
+    step4: "4 · Your details, then your result",
+    step4Hint: "We keep a copy of your result and may WhatsApp you about it. No spam.",
+    cName: "Your name",
+    cWa: "WhatsApp number",
+    cWaPh: "e.g. 012-345 6789",
+    cCompany: "Company name",
+    cEmail: "Email (optional)",
+    privacy: "Your details are used only to send you this result and follow up on it, never shared with unrelated parties. Your workflow answers (not your contact details) go to our AI provider to create the report, so please don't put customer names or phone numbers in them.",
+    privacyLink: "Privacy policy",
     liveTotal: (h, n) => `${n} task(s) · ≈ ${h} hours a month on repeated work`,
     submit: "Get my Health Score",
     loading: "Our AI is checking your workflow… about 20–40 seconds.",
     err: {
       no_tasks: "Please complete at least one task card (type of work and task).",
       team_size: "Please enter how many staff you have.",
+      name: "Please enter your name.",
+      whatsapp: "Please enter a valid WhatsApp number.",
+      company: "Please enter your company name.",
+      email: "Please check your email address.",
       busy: "Our AI is busy right now. Please try again in a minute.",
       refused: "We couldn't analyse this. Please check your answers and try again.",
       default: "Something went wrong. Please try again, or WhatsApp us.",
@@ -130,13 +142,25 @@ const T = {
     step3: "3 · 还有什么要补充？",
     remark: "备注（选填）",
     remarkPh: "例如：月底订单特别多；行政下个月要离职……",
-    privacy: "请不要填写客户姓名、电话或其他个人资料。你的答案会发送给我们的 AI 服务商来生成报告，我们不会保存。",
+    step4: "4 · 留下联系方式，马上看结果",
+    step4Hint: "我们会保存一份你的结果，之后可能通过 WhatsApp 跟你聊聊。不会乱发广告。",
+    cName: "你的名字",
+    cWa: "WhatsApp 号码",
+    cWaPh: "例如 012-345 6789",
+    cCompany: "公司名称",
+    cEmail: "电邮（选填）",
+    privacy: "你的资料只用来发送这份结果和后续跟进，不会分享给无关的第三方。你填的工作内容（不包括联系方式）会发送给我们的 AI 服务商来生成报告，所以请不要在里面写客户姓名或电话。",
+    privacyLink: "隐私政策",
     liveTotal: (h, n) => `${n} 项工作 · 每月大约 ${h} 小时花在重复工作上`,
     submit: "查看我的健康分数",
     loading: "AI 正在检查你的流程……大约 20–40 秒。",
     err: {
       no_tasks: "请至少完成一张工作卡（工作类型和哪一项工作）。",
       team_size: "请填写员工人数。",
+      name: "请填写你的名字。",
+      whatsapp: "请填写正确的 WhatsApp 号码。",
+      company: "请填写公司名称。",
+      email: "请检查电邮地址。",
       busy: "AI 现在有点忙，请一分钟后再试。",
       refused: "无法分析这些内容，请检查答案后再试。",
       default: "出了点问题，请再试一次，或直接 WhatsApp 我们。",
@@ -332,6 +356,8 @@ $("form").addEventListener("submit", async (e) => {
   if (!tasks.length) return showError("no_tasks");
   const teamSize = Number($("teamSize").value);
   if (!(teamSize >= 1)) return showError("team_size");
+  const contact = readContact();
+  if (contact.error) { $("c" + contact.field).focus(); return showError(contact.error); }
 
   lastRequest = {
     industry: state.industry || "other", industryOther: state.industryOther,
@@ -339,7 +365,42 @@ $("form").addEventListener("submit", async (e) => {
   };
   reportCache = {};
   await analyze();
+  sendLead(contact.value, reportCache[lang]);
 });
+
+// ---------- contact details (lead) ----------
+function readContact() {
+  const v = (id) => $(id).value.trim();
+  const value = { name: v("cName"), whatsapp: v("cWa"), company: v("cCompany"), email: v("cEmail") };
+  if (!value.name) return { error: "name", field: "Name" };
+  if (value.whatsapp.replace(/\D/g, "").length < 9) return { error: "whatsapp", field: "Wa" };
+  if (!value.company) return { error: "company", field: "Company" };
+  if (value.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email)) return { error: "email", field: "Email" };
+  return { value };
+}
+
+// Sends the contact details with a short summary of the result to Netlify Forms
+// (the "health-check-lead" form in index.html). Contact details are never sent to the AI.
+async function sendLead(contact, r) {
+  const ind = findIndustry(lastRequest.industry);
+  const fields = {
+    "form-name": "health-check-lead", ...contact, language: lang,
+    industry: lastRequest.industry === "other" ? lastRequest.industryOther || "other" : ind ? ind.en : lastRequest.industry,
+    team_size: lastRequest.teamSize, staff_cost_per_hour: lastRequest.rate, remark: lastRequest.remark,
+  };
+  if (r) Object.assign(fields, {
+    tasks: r.tasks.map((x) => `${x.label}: ${x.hours} h/month`).join("\n"),
+    score_now: `${r.before.score} (${r.before.band})`, score_after: `${r.after.score} (${r.after.band})`,
+    hours_saved_per_month: r.hours_saved_per_month, rm_saved_per_month: r.money_saved_per_month,
+    rm_saved_per_year: r.money_saved_per_year,
+    fix_first: r.tasks.find((x) => x.id === r.first_fix.task_id)?.label || "",
+    analysis: r.demo ? "rule-based" : "AI",
+  });
+  else fields.analysis = "failed";
+  try {
+    await fetch("/", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fields).toString() });
+  } catch { /* the visitor still gets their result */ }
+}
 
 // The report's own text (task names, summary, fixes) comes back in one language,
 // so each language gets its own request; results are cached per language.

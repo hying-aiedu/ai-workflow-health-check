@@ -164,3 +164,4 @@ body.in-frame .top { display: none; }
 body.in-frame #intro .eyebrow, body.in-frame #intro h1, body.in-frame #intro .lead { display: none; }
 body.in-frame #intro { background: none; border: 0; padding: 0 4px; }
 body.in-frame main { padding: 0 0 8px; max-width: none; }
+.privacy a { color: var(--terra); }

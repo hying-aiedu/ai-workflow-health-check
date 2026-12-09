@@ -1,6 +1,6 @@
 # AI Workflow Health Check — EL Intelligent Workflow Solutions
 
-A free, 1-minute web tool for Malaysian SME owners (English / 中文). Instead of writing an essay, the owner **clicks** through the work their team repeats: type of work → task → how often → how long → how many people → how it's done now → do mistakes happen. Every list has an "Other" option, plus a free-text remark. They get:
+A free, 1-minute web tool for Malaysian SME owners (English / 中文). Instead of writing an essay, the owner **clicks** through the work their team repeats: type of work → task → how often → how long → how many people → how it's done now → do mistakes happen. Every list has an "Other" option, plus a free-text remark. Before the result they leave their name, WhatsApp number and company name (email optional), which reaches EL as a lead together with a summary of their result. They get:
 
 - a **Workflow Health Score out of 100**, now and after the recommended fixes
 - **where the score loses points** (time load, manual work, one-person dependency, mistakes & delays)
@@ -87,7 +87,8 @@ ANTHROPIC_API_KEY=sk-ant-... npm run dev
 | AI plan via Claude with structured output | Written, **not yet tested with a live key**; runs when `ANTHROPIC_API_KEY` is set |
 | **Rule-based mode** | With no API key, each task gets a fix from simple rules (e.g. spreadsheet work → automation, 50% saving). Labelled on screen. Uses the owner's real answers, so the score and savings still change with their input |
 | Hours and savings | Estimates from the owner's answers, not measurements; savings are capped at 80% per task |
-| Saving results / lead list / PDF report | **Not built yet**. Nothing the user enters is stored by this app |
+| Leads | Working on Netlify: name, WhatsApp, company, optional email and a result summary are stored with **Netlify Forms** (form `health-check-lead`), with an email to EL for each one. The local dev server only confirms a lead arrived and keeps nothing |
+| PDF report / emailing the result | **Not built yet** |
 | Rate limiting / abuse protection | Basic only (choices checked against the catalog, length limits). No per-user rate limit yet |
 
 ## AI tools used
@@ -110,4 +111,6 @@ netlify.toml            Netlify build settings
 
 ## Privacy
 
-Users are asked not to enter customer names, phone numbers or other personal data in the "Other" fields or the remark. Answers are sent to Anthropic's API to produce the plan and are not stored by this app.
+- **Contact details** (name, WhatsApp, company, email) go only to Netlify Forms, so EL can send the result and follow up. They are **never sent to the AI**.
+- **Workflow answers** are sent to Anthropic's API to produce the plan. Users are asked not to put customer names or phone numbers in the "Other" fields or the remark.
+- The form links to EL's privacy policy.

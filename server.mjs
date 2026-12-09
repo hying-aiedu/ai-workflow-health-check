@@ -27,6 +27,14 @@ createServer(async (req, res) => {
     const out = await handleAnalyze(body);
     return send(res, out.status, out.body);
   }
+  // On Netlify, Netlify Forms stores the lead. Locally we only confirm it arrived (details are not kept or printed).
+  if (url.pathname === "/" && req.method === "POST") {
+    let raw = "";
+    for await (const chunk of req) raw += chunk;
+    const form = new URLSearchParams(raw);
+    console.log(`lead received locally (not stored): form=${form.get("form-name")}, ${[...form.keys()].length} fields`);
+    return send(res, 200, { ok: true });
+  }
   const path = normalize(join(root, url.pathname === "/" ? "index.html" : url.pathname));
   if (!path.startsWith(root)) return send(res, 403, { error: "forbidden" });
   try {

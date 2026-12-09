@@ -61,7 +61,28 @@
       <label><span data-i18n="remark"></span>
         <textarea id="remark" rows="3" maxlength="1000" data-i18n-ph="remarkPh"></textarea>
       </label>
-      <p class="privacy" data-i18n="privacy"></p>
+    </section>
+
+    <section class="card">
+      <p class="step" data-i18n="step4"></p>
+      <p class="muted" data-i18n="step4Hint"></p>
+      <div class="row">
+        <label><span data-i18n="cName"></span>
+          <input id="cName" name="name" maxlength="100" autocomplete="name" required>
+        </label>
+        <label><span data-i18n="cWa"></span>
+          <input id="cWa" name="whatsapp" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" required data-i18n-ph="cWaPh">
+        </label>
+      </div>
+      <div class="row">
+        <label><span data-i18n="cCompany"></span>
+          <input id="cCompany" name="company" maxlength="120" autocomplete="organization" required>
+        </label>
+        <label><span data-i18n="cEmail"></span>
+          <input id="cEmail" name="email" type="email" maxlength="120" autocomplete="email">
+        </label>
+      </div>
+      <p class="privacy"><span data-i18n="privacy"></span> <a href="https://el-intelligentworkflow.com/privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink"></a></p>
       <div class="total" id="liveTotal"></div>
       <p class="error" id="error" hidden></p>
       <button class="btn btn-dark btn-wide" type="submit"><span data-i18n="submit"></span> <span aria-hidden="true">→</span></button>
@@ -75,6 +96,16 @@
 
   <section id="result" hidden></section>
 </main>
+
+<!-- Netlify Forms reads this hidden form when the site is deployed, so it knows the fields of a lead.
+     app.js sends the real lead (contact details + result) to it after the report is ready. -->
+<form name="health-check-lead" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="name"><input name="whatsapp"><input name="company"><input name="email">
+  <input name="language"><input name="industry"><input name="team_size"><input name="staff_cost_per_hour">
+  <textarea name="tasks"></textarea><textarea name="remark"></textarea>
+  <input name="score_now"><input name="score_after"><input name="hours_saved_per_month">
+  <input name="rm_saved_per_month"><input name="rm_saved_per_year"><input name="fix_first"><input name="analysis">
+</form>
 
 <footer class="foot"><p data-i18n="footer"></p></footer>
 <script type="module" src="app.js"></script>
