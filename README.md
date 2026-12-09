@@ -1,4 +1,4 @@
-# AI Workflow Health Check — EL Intelligent Workflow Solutions
+# 1min AI Workflow Health Check — EL Intelligent Workflow Solutions
 
 A free, 1-minute web tool for Malaysian SME owners (English / 中文). Instead of writing an essay, the owner **clicks** through the work their team repeats: type of work → task → how often → how long → how many people → how it's done now → do mistakes happen. Every list has an "Other" option, plus a free-text remark. Before the result they leave their name, WhatsApp number and company name (email optional), which reaches EL as a lead together with a summary of their result. They get:
 

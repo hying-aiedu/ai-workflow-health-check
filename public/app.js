@@ -6,8 +6,8 @@ const WHATSAPP = "60182181295";
 
 const T = {
   en: {
-    eyebrow: "Free · 1 minute · AI-powered",
-    title: "AI Workflow Health Check",
+    eyebrow: "Free · AI-powered",
+    title: "1min AI Workflow Health Check",
     lead: "Click through the work your team repeats. You get a Workflow Health Score out of 100, the hours and money you could save, and which task to fix first.",
     example: "Not sure? Load an example →",
     step1: "1 · Your business",
@@ -109,8 +109,8 @@ const T = {
     footer: "EL Intelligent Workflow Solutions · operated by First Move Advisory (202603228168)",
   },
   zh: {
-    eyebrow: "免费 · 1 分钟 · AI 分析",
-    title: "AI 流程健康检查",
+    eyebrow: "免费 · AI 分析",
+    title: "1分钟AI流程健康检查",
     lead: "点选你的团队每天重复做的工作，就能拿到 100 分制的流程健康分数、可以省下的时间和钱，以及最值得先改的工作。",
     example: "不知道怎么填？看一个例子 →",
     step1: "1 · 你的生意",
