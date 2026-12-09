@@ -12,7 +12,7 @@
   --mint-soft: #E5F3EC;
   --radius: 20px;
   --sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --serif: "Bodoni Moda", Georgia, serif;
+  --serif: "DM Serif Display", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--cream); color: var(--green); font: 16px/1.6 var(--sans); }
@@ -29,8 +29,8 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; display: grid; 
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .center { text-align: center; }
 .eyebrow { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--terra); }
-h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 6vw, 44px); line-height: 1.15; margin: 0 0 12px; }
-h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 0 0 8px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.15; margin: 0 0 12px; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 0 0 8px; }
 h3 { margin: 0 0 12px; font-size: 19px; }
 h4 { margin: 0; font-size: 16px; }
 .lead { font-size: 17px; color: var(--ink-soft); margin: 0 0 16px; }
@@ -63,7 +63,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--mint); bord
 .summary { font-size: 17px; margin: 0 0 18px; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .stat { background: var(--cream); border-radius: 14px; padding: 14px; display: grid; gap: 2px; }
-.stat b { font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1.1; }
+.stat b { font-family: var(--serif); font-size: 34px; font-weight: 400; line-height: 1.1; }
 .stat span { font-size: 13.5px; color: var(--ink-soft); }
 .stat.good { background: var(--mint-soft); }
 
@@ -131,7 +131,7 @@ legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
 #result { display: grid; gap: 16px; }
 .gauges { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 8px 0 14px; }
 .gauge { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: baseline; justify-content: center; padding-top: 34px; border: 10px solid var(--cream-2); }
-.gauge b { font-family: var(--serif); font-size: 40px; font-weight: 500; line-height: 1; }
+.gauge b { font-family: var(--serif); font-size: 40px; font-weight: 400; line-height: 1; }
 .gauge span { font-size: 14px; color: var(--ink-soft); }
 .gauge.healthy { border-color: #4FA987; }
 .gauge.fair { border-color: #E2B144; }
@@ -155,3 +155,6 @@ legend { font-weight: 500; margin-bottom: 8px; padding: 0; }
 .frow .fbar { margin: 3px 0; height: 8px; }
 .fbar .fa { background: #4FA987; }
 .fbar .fb { background: var(--terra); }
+
+/* Chinese headings: DM Serif Display has no Chinese, so they use Noto Sans SC; make them bold */
+html[lang^="zh"] h1, html[lang^="zh"] h2 { font-weight: 700; }
